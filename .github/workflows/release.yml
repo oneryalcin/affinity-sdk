@@ -238,7 +238,7 @@ jobs:
     environment: ${{ needs.validate.outputs.publish_target }}
     steps:
       - name: Download dist artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: dist-${{ needs.validate.outputs.tag_name }}
           path: dist/
@@ -283,13 +283,13 @@ jobs:
           sed "s|{{MCPB_URL}}|${MCPB_URL}|g" .github/release-install-footer.md >> release_notes.md
 
       - name: Download dist artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: dist-${{ needs.validate.outputs.tag_name }}
           path: dist/
 
       - name: Download MCPB artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: mcpb-${{ needs.validate.outputs.tag_name }}
           path: mcpb/
